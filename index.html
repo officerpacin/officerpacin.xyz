@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>officerpacin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+<style>
+:root {
+  --accent: #38bdf8;
+  --bg: #050505;
+  --card: rgba(255,255,255,.05);
+  --border: rgba(255,255,255,.08);
+}
+
+
+body {
+  background: radial-gradient(circle at top, #0a0f1a, #050505 60%);
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== GLASS ===== */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.06),
+    rgba(255,255,255,.02)
+  );
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(.98);
+  transition:
+    opacity .8s cubic-bezier(.22,1,.36,1),
+    transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.delay-1 { transition-delay: .1s; }
+.delay-2 { transition-delay: .2s; }
+.delay-3 { transition-delay: .3s; }
+.delay-4 { transition-delay: .4s; }
+
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(56,189,248,.15), transparent 60%);
+  pointer-events: none;
+}
+
+
+.queue-wrapper {
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.queue-header,
+.queue-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 220px 160px;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.75rem;
+}
+
+.queue-header {
+  background: rgba(255,255,255,.04);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.queue-row {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.04),
+    rgba(255,255,255,.01)
+  );
+  transition: background .25s ease;
+}
+
+.queue-row:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.queue-row:hover {
+  background: rgba(56,189,248,.06);
+}
+
+.queue-pos {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.queue-project {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.queue-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  color: #94a3b8;
+}
+
+.queue-title {
+  font-weight: 600;
+}
+
+.queue-sub {
+  font-size: .85rem;
+  color: #94a3b8;
+}
+
+.queue-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.1);
+  overflow: hidden;
+}
+
+.queue-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #60a5fa);
+}
+
+
+.status {
+  font-size: .75rem;
+  padding: .4rem .7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.active { background: rgba(34,197,94,.15); color: #4ade80; }
+.pending { background: rgba(234,179,8,.15); color: #facc15; }
+.waiting { background: rgba(148,163,184,.15); color: #cbd5f5; }
+</style>
+</head>
+
+<body class="overflow-x-hidden">
+
+
+<section class="relative min-h-screen flex items-center justify-center px-10">
+  <div class="hero-glow"></div>
+
+  <div class="relative max-w-5xl text-center reveal">
+    <h1 class="text-[clamp(4rem,10vw,8rem)] font-black tracking-tight">
+      officer<span class="text-sky-400">pacin</span>
+    </h1>
+
+    <p class="text-zinc-400 mt-6 text-lg max-w-xl mx-auto">
+      Creating systems for the future, where you can imagine it, I can build it.
+    </p>
+
+    <div class="mt-10 flex justify-center gap-6">
+      <a href="#queue" class="px-6 py-3 rounded-full bg-sky-400 text-black font-semibold hover:scale-105 transition">
+        View Orders
+      </a>
+      <a href="#work" class="px-6 py-3 rounded-full border border-white/10 hover:border-sky-400 transition">
+        My Work
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section id="work" class="max-w-7xl mx-auto px-10 py-40">
+  <div class="glass rounded-3xl p-14 flex flex-col md:flex-row items-center gap-16 reveal">
+    <div class="flex-1">
+      <h2 class="text-4xl font-semibold mb-4">Link Bot</h2>
+      <p class="text-zinc-400 text-lg leading-relaxed max-w-md">
+        Automation-first Discord system focused on moderation,
+        role syncing, and internal workflows.
+      </p>
+    </div>
+
+    <img src="https://i.imgur.com/JnQwIdZ.png"
+         class="rounded-2xl border border-white/10 max-w-md">
+  </div>
+</section>
+
+
+<section class="max-w-7xl mx-auto px-10 pb-40">
+  <h3 class="text-3xl font-semibold mb-14 reveal">What I do</h3>
+
+  <div class="grid md:grid-cols-3 gap-10">
+    <div class="glass p-8 rounded-2xl reveal delay-1">
+      <h4 class="text-xl font-semibold mb-4">Discord / Coding Dev</h4>
+      <p class="text-zinc-400">APIs, databases, Discord bots, internal systems.</p>
+    </div>
+
+    <div class="glass p-8 rounded-2xl reveal delay-2">
+      <h4 class="text-xl font-semibold mb-4">Hobby Projects</h4>
+      <p class="text-zinc-400">Roleplaying, basketball, touching grass.</p>
+    </div>
+
+    <div class="glass p-8 rounded-2xl reveal delay-3">
+      <h4 class="text-xl font-semibold mb-4">Web</h4>
+      <div class="flex gap-4 text-3xl text-zinc-300">
+        <i class="devicon-python-plain"></i>
+        <i class="devicon-javascript-plain"></i>
+        <i class="devicon-html5-plain"></i>
+        <i class="devicon-css3-plain"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="queue" class="max-w-7xl mx-auto px-10 pb-48">
+  <h3 class="text-3xl font-semibold mb-6 reveal">Order Queue</h3>
+  <p class="text-zinc-400 mb-12 max-w-xl reveal delay-1">
+    Live production queue. Positions update as projects move through the pipeline.
+  </p>
+
+  <div class="glass queue-wrapper reveal delay-2">
+
+    <div class="queue-header">
+      <div>Position</div>
+      <div>Project</div>
+      <div>Progress</div>
+      <div>Status</div>
+    </div>
+
+ <div class="queue-row">
+  <div class="queue-pos">#1</div>
+
+  <div class="queue-project">
+    <div class="queue-logo">
+      <img
+        src="https://i.imgur.com/EgmDV7s.png"
+        alt="Design Bot Logo"
+        class="w-full h-full object-contain"
+      />
+    </div>
+
+    <div>
+      <div class="queue-title">Design bot for @14bandzhenry</div>
+      <div class="queue-sub">Custom Discord automation</div>
+    </div>
+  </div>
+
+  <div class="queue-progress">
+    <span style="width: 65%"></span>
+  </div>
+
+  <div>
+    <span class="status active">In Progress</span>
+  </div>
+</div>
+
+<div class="queue-row">
+  <div class="queue-pos">#2</div>
+
+  <div class="queue-project">
+    <div class="queue-logo">
+      <img
+        src="https://i.imgur.com/J9dOspU.png"
+        alt="Link Bot Logo"
+        class="w-full h-full object-contain"
+      />
+    </div>
+
+    <div>
+      <div class="queue-title">Link Bot</div>
+      <div class="queue-sub">Full-time system</div>
+    </div>
+  </div>
+
+  <div class="queue-progress">
+    <span style="width: 25%"></span>
+  </div>
+
+  <div>
+    <span class="status pending">Ongoing</span>
+  </div>
+</div>
+
+
+    <div class="queue-row">
+      <div class="queue-pos">#3</div>
+      <div class="queue-project">
+        <div class="queue-logo">OPEN</div>
+        <div>
+          <div class="queue-title">Slot Available</div>
+          <div class="queue-sub">Accepting new work</div>
+        </div>
+      </div>
+      <div class="queue-progress"><span style="width: 0%"></span></div>
+      <div><span class="status waiting">Open</span></div>
+    </div>
+
+    <div class="queue-row">
+      <div class="queue-pos">#4</div>
+      <div class="queue-project">
+        <div class="queue-logo">OPEN</div>
+        <div>
+          <div class="queue-title">Slot Available</div>
+          <div class="queue-sub">Accepting new work</div>
+        </div>
+      </div>
+      <div class="queue-progress"><span style="width: 0%"></span></div>
+      <div><span class="status waiting">Open</span></div>
+    </div>
+
+    <div class="queue-row">
+      <div class="queue-pos">#5</div>
+      <div class="queue-project">
+        <div class="queue-logo">OPEN</div>
+        <div>
+          <div class="queue-title">Slot Available</div>
+          <div class="queue-sub">Accepting new work</div>
+        </div>
+      </div>
+      <div class="queue-progress"><span style="width: 0%"></span></div>
+      <div><span class="status waiting">Open</span></div>
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="border-t border-white/10 py-12 text-center text-zinc-500">
+  © 2026 officerpacin
+</footer>
+
+<script>
+lucide.createIcons();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add("visible");
+  });
+}, { threshold: .15 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
